@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/Temporizador/refs/heads/main/Temporizador.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<title>Skeleton</title>
+<style>
+:root{--bg:#000;--text:#fff}
+html,body{height:100%;margin:0;background:#333333;color:var(--text);font-family: 'Product Sans', sans-serif;}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px}
+.controls{display:flex;gap:8px;align-items:center}
+input[type=number], input[type=text]{font-family: 'Product Sans', sans-serif; width:110px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.02);color:var(--text);outline:none}
+button{font-family: 'Product Sans', sans-serif; padding:10px 14px;border-radius:10px;border:none;background:rgba(255,255,255,0.06);color:var(--text);cursor:pointer}
+button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ring{width:160px;height:160px;display:grid;place-items:center;transform: scaleX(-1);}
+svg{transform: rotate(-90deg);}
+circle{fill:none;stroke-width:12;}
+.track{stroke:rgba(255,255,255,0.06);}
+.foreground{opacity:1;transition:stroke 0.1s linear, opacity 0.2s;}
+.transition-overlay{position:absolute;top:0;left:0;width:100%;height:100%;transform: scaleX(1);}
+.list{display:flex;gap:8px;flex-wrap:wrap;max-width:520px}
+.chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;}
+.small{font-size:13px;color:rgba(255,255,255,0.7)}
+.ring-container{position:relative;width:160px;height:160px;}
+.no-fade{transition:none !important;}
+
+.chip-btn {
+  margin-left: 8px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  font-weight: bold;
+  transition: 0.15s;
+}
+.chip-btn:hover {
+  color: #fff;
+}
+
+glass-button{
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* AD */
+
+.mini-browser {
+    width: 300px;
+    height: 250px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.mini-browser iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.ad-container {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+.ad-container > summary {
+    all: revert;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+    color: gray;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ad-container > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ad-container > summary::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 8px;
+    color: gray;
+}
+
+.ad-container[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.ad-container[open] > summary::after {
+    content: "Ocultar publicidad";
+    color: gray;
+}
+
+.ad-container:not([open]) > summary::after {
+    content: "Mostrar publicidad";
+    color: gray;
+}
+
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ad */
+</style>
+<style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root">
+<div class="wrap">
+  <h2 style="margin:0"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:144px;height:20px;"></span></span></h2>
+  <div class="controls">
+    <label class="small" for="minutes"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:43px;height:11px;"></span></span></label>
+
+    <input id="minutes" type="text" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;">
+
+    <glass-button id="addBtn" material="clear"><span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:46px;height:13px;"></span></span></span></glass-button>
+    <glass-button id="startBtn" material="clear"><span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:45px;height:13px;"></span></span></span></glass-button>
+    <glass-button id="repeatBtn" material="clear"><span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:51px;height:13px;"></span></span></span></glass-button>
+    <glass-button id="resetBtn" class="secondary" material="clear"><span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:40px;height:13px;"></span></span></span></glass-button>
+  </div>
+
+  <div class="list" id="timersList" aria-live="polite"></div>
+
+  <div class="ring-wrap">
+    <div class="ring-container">
+      <div class="ring">
+        <svg viewBox="0 0 128 128" width="100%" height="100%" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:160.00/160.00;"></svg>
+      </div>
+      <div class="transition-overlay" style="pointer-events:none;">
+        <svg viewBox="0 0 128 128" width="100%" height="100%" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:160.00/160.00;"></svg>
+      </div>
+    </div>
+    <div class="small" id="timeLabel"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:167px;height:11px;"></span></span><br><br>
+    
+    <a href="https://oraclewebapi.netlify.app"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:107px;height:11px;"></span></span></a></div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
